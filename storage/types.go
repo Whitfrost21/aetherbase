@@ -1,3 +1,4 @@
+// Package aetherbase
 package aetherbase
 
 type DataType int
@@ -16,7 +17,7 @@ type Value struct {
 	Kind   DataType
 	Int    int
 	Text   string
-	Isnull bool
+	IsNull bool
 }
 
 func NewInt(val int) Value {
@@ -28,5 +29,12 @@ func NewText(val string) Value {
 }
 
 func NewNull(kind DataType) Value {
-	return Value{Isnull: true}
+	return Value{Kind: INT, IsNull: true}
+}
+
+type Row []Value
+type Table struct {
+	Name string
+	Cols []Column
+	Rows []Row
 }
