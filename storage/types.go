@@ -1,5 +1,7 @@
-// Package aetherbase
-package aetherbase
+// Package storage
+package storage
+
+import "fmt"
 
 type DataType int
 
@@ -29,7 +31,7 @@ func NewText(val string) Value {
 }
 
 func NewNull(kind DataType) Value {
-	return Value{Kind: INT, IsNull: true}
+	return Value{Kind: kind, IsNull: true}
 }
 
 type Row []Value
@@ -37,4 +39,18 @@ type Table struct {
 	Name string
 	Cols []Column
 	Rows []Row
+}
+
+func (t *Table) Insert(r Row) error {
+
+	if len(r) != len(t.Cols) {
+		return fmt.Errorf("expected %d values got %d", len(t.Cols), len(r))
+	}
+	for i, v := range r {
+		if v.Kind != t.Cols[i].Type {
+			return fmt.Errorf("Column %v expects %v,got %v", t.Cols[i].Name, t.Cols[i].Type, v.Kind)
+		}
+	}
+	t.Rows = append(t.Rows, r)
+	return nil
 }
